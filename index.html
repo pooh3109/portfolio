@@ -1,52 +1,106 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>柿原 颯太 | ポートフォリオ</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floating Text Assemble</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #111827;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* ラベル（ホバー対象）のスタイル */
+  .magic-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 36px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 0.4s ease, background-color 0.4s ease;
+    user-select: none;
+  }
+
+  .magic-label:hover {
+    border-color: #38bdf8;
+    background-color: rgba(56, 189, 248, 0.1);
+  }
+
+  /* 分割された1文字ずつのスタイル */
+  .magic-label .char {
+    display: inline-block;
+    /* 元の位置に戻る時のアニメーション設定 */
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    /* JSでセットする初期座標（散らばった状態） */
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot));
+    opacity: 0.35;
+    pointer-events: none; /* 文字自体にカーソルが当たってチラつくのを防ぐ */
+  }
+
+  /* スペース（空白）の幅を維持するための設定 */
+  .magic-label .char.space {
+    width: 0.4em;
+  }
+
+  /* ホバー時：すべての文字が本来の位置（0, 0）に集合する */
+  .magic-label:hover .char {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1>柿原 颯太</h1>
-    <p>Engineer Portfolio</p>
-    <nav>
-      <a href="#works">Works</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
 
-  <main>
-    <section id="works">
-      <h2>Works</h2>
-      <article class="work-card">
-        <img src="images/work1.png" alt="作品のスクリーンショット">
-        <h3>作品タイトル</h3>
-        <p>作品の概要（どんな課題を解決するアプリ・ゲームか）を2〜3行で記載。</p>
-        <ul>
-          <li><strong>使用技術：</strong>C# / Unity / Git</li>
-          <li><strong>工夫した点：</strong>工夫をした所</li>
-        </ul>
-        <p>
-          <a href="https://github.com/..." target="_blank">GitHubを見る</a>
-        </p>
-      </article>
-    </section>
+  <!-- data-text に完成させたい文章を入れる -->
+  <div class="magic-label" data-text="VIEW PORTFOLIO"></div>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <p>C# / C++ / HTML / CSS / Git</p>
-    </section>
+  <script>
+    document.querySelectorAll('.magic-label').forEach(label => {
+      const text = label.getAttribute('data-text');
+      const chars = text.split('');
+      const midIndex = chars.length / 2;
 
-    <section id="about">
-      <h2>About</h2>
-      <p>自己紹介や開発へのこだわりを記載します</p>
-    </section>
-  </main>
+      chars.forEach((char, index) => {
+        const span = document.createElement('span');
+        span.classList.add('char');
+        
+        if (char === ' ') {
+          span.classList.add('space');
+          span.textContent = '\u00A0';
+        } else {
+          span.textContent = char;
+        }
 
-  <footer>
-    <p>&copy; 2026 Sota Kakihara</p>
-  </footer>
+        // 前半の文字は左側へ、後半の文字は右側へ散らす
+        const isLeft = index < midIndex;
+        const randomX = (Math.random() * 120 + 60) * (isLeft ? -1 : 1); // -180px〜-60px または +60px〜+180px
+        const randomY = (Math.random() - 0.5) * 140; // -70px 〜 +70px
+        const randomRot = (Math.random() - 0.5) * 90; // -45deg 〜 +45deg
+
+        // CSSカスタムプロパティとしてセット
+        span.style.setProperty('--tx', `${randomX}px`);
+        span.style.setProperty('--ty', `${randomY}px`);
+        span.style.setProperty('--rot', `${randomRot}deg`);
+
+        // 文字ごとにわずかに遅延をつけると有機的な動きになる
+        span.style.transitionDelay = `${Math.abs(index - midIndex) * 0.02}s`;
+
+        label.appendChild(span);
+      });
+    });
+  </script>
+
 </body>
 </html>
