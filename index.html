@@ -16,24 +16,32 @@
     </header>
 
     <div class="controls">
-      <button type="button" class="label-btn"
-      data-text="【概要】ポートフォリオの制作背景&#10;外に浮かんでいた文字をボックス内へ呼び込み、整列させるUIです。&#10;1画面で要点を把握できます。">
-      概要ラベル
-      </button>
+      <!-- 左端：制作物ダウンロード用ラベル -->
+      <a class="label-btn download-btn" href="assets/works.zip" download>
+        制作物DL
+      </a>
 
-      <button type="button" class="label-btn"
-        data-text="【工夫点】パフォーマンスと可読性の両立：各文字の初期座標と整列先の座標差を計算し、スムーズに収束する動きを実装しました。スクロール不要で視認性を保っています。">
-        工夫点ラベル
-      </button>
+      <!-- 右端：既存の整列・戻すラベル群 -->
+      <div class="controls-right">
+        <button type="button" class="label-btn"
+          data-text="【概要】ポートフォリオの制作背景&#10;外に浮かんでいた文字をボックス内へ呼び込み、整列させるインタラクティブなUIを設計しました。1画面で要点を把握できる構成です。">
+          概要ラベル
+        </button>
 
-      <button type="button" class="label-btn"
-        data-text="【スキル・今後】HTML / CSS / JavaScript を中心に、Git と GitHub Pages を用いた公開フローまで実践しています。今後はUIの表現力と保守性をさらに高めます。">
-        スキルラベル
-      </button>
+        <button type="button" class="label-btn"
+          data-text="【工夫点】パフォーマンスと可読性の両立&#10;各文字の初期座標と整列先の座標差を計算し、スムーズに収束する動きを実装しました。スクロール不要で視認性を保っています。">
+          工夫点ラベル
+        </button>
 
-      <button type="button" class="label-btn scatter-btn" id="scatterBtn">
-        外へ戻す
-      </button>
+        <button type="button" class="label-btn"
+          data-text="【スキル・今後】HTML / CSS / JavaScript を中心に、Git と GitHub Pages を用いた公開フローまで実践しています。&#10;今後はUIの表現力と保守性をさらに高めます。">
+          スキルラベル
+        </button>
+
+        <button type="button" class="label-btn scatter-btn" id="scatterBtn">
+          外へ戻す
+        </button>
+      </div>
     </div>
 
     <div class="target-box" id="targetBox">
