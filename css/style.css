@@ -2,6 +2,11 @@
   --accent: #38bdf8;
   --accent-2: #a855f7;
   --bg-dark: #090d16;
+
+  --text-font: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --text-size: 0.98rem;
+  --text-lh: 1.85;
+  --text-tracking: 0.02em;
 }
 
 * {
@@ -218,6 +223,7 @@ body {
 .ghost-layout {
   visibility: hidden;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
@@ -280,4 +286,42 @@ body {
   .links-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.target-box,
+.ghost-layout,
+.pool-char {
+  font-family: var(--text-font);
+  font-size: var(--text-size);
+  line-height: var(--text-lh);
+  letter-spacing: var(--text-tracking);
+  font-kerning: none;          /* 計測spanと描画spanのカーニング差を抑制 */
+  font-variant-ligatures: none;/* 合字による幅ズレを抑制 */
+}
+
+.pool-char {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: inline-block;
+  vertical-align: top;
+  text-align: left;
+  white-space: pre;
+  opacity: 0.45;
+  color: #cbd5e1;
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg));
+  transition:
+    transform 0.72s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.35s ease,
+    color 0.35s ease,
+    text-shadow 0.45s ease;
+  will-change: transform;
+}
+
+/* 整列中は drift アニメーションを確実に止めて座標を固定 */
+.pool-char.is-aligned {
+  animation: none !important;
+  translate: 0px 0px;
+  opacity: 1;
+  color: #ffffff;
 }

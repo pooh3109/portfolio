@@ -40,8 +40,8 @@ function scatterItem(item, w, h) {
   item.el.classList.remove('is-aligned', 'is-landed');
   const sideLeft = Math.random() < 0.5;
   const x = sideLeft
-    ? Math.random() * (w * 0.19)
-    : w * 0.8 + Math.random() * (w * 0.19);
+    ? Math.random() * (w * 0.18)
+    : w * 0.82 + Math.random() * (w * 0.18);
   const y = Math.random() * (h - 28);
   const r = (Math.random() - 0.5) * 60;
   item.el.style.setProperty('--x', `${x}px`);
@@ -143,3 +143,28 @@ window.addEventListener('resize', () => {
 });
 
 initPool(Array.from(labelBtns).map((b) => b.dataset.text || ''));
+
+function buildGhostSlots(text) {
+  ghostLayout.innerHTML = '';
+  const slots = [];
+
+  for (const ch of Array.from(text)) {
+    if (ch === '\n') {
+      ghostLayout.appendChild(document.createElement('br'));
+      continue;
+    }
+    const span = document.createElement('span');
+    span.style.display = 'inline-block';
+    // 半角スペースは幅を保つため専用クラスか固定幅にする
+    if (ch === ' ') {
+      span.className = 'space-slot';
+      span.textContent = '\u00A0';
+      ghostLayout.appendChild(span);
+      continue;
+    }
+    span.textContent = ch;
+    ghostLayout.appendChild(span);
+    slots.push({ char: ch, el: span });
+  }
+  return slots;
+}
