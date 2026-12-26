@@ -224,7 +224,12 @@ body {
   visibility: hidden;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  word-break: break-word;
+  word-break: normal;
+}
+
+.ghost-layout .line-break {
+  display: block;
+  height: 1.85em; /* .target-box の line-height と合わせる */
 }
 
 /* 下部URLコンテナ */

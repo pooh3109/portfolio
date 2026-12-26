@@ -78,6 +78,7 @@ function alignTextToBox(btn) {
   btn.classList.add('is-burst');
   triggerScanline();
 
+  //ghostLayout.innerHTML = '';
   ghostLayout.innerHTML = '';
   const slots = [];
   for (const ch of Array.from(text)) {
@@ -144,27 +145,31 @@ window.addEventListener('resize', () => {
 
 initPool(Array.from(labelBtns).map((b) => b.dataset.text || ''));
 
+function normalizeText(raw) {
+  return String(raw).replace(/\r\n?/g, '\n');
+}
+
 function buildGhostSlots(text) {
   ghostLayout.innerHTML = '';
   const slots = [];
 
-  for (const ch of Array.from(text)) {
+  for (const ch of Array.from(normalizeText(text))) {
     if (ch === '\n') {
-      ghostLayout.appendChild(document.createElement('br'));
+      const br = document.createElement('span');
+      br.className = 'line-break';
+      br.setAttribute('aria-hidden', 'true');
+      ghostLayout.appendChild(br);
       continue;
     }
+
     const span = document.createElement('span');
-    span.style.display = 'inline-block';
-    // 半角スペースは幅を保つため専用クラスか固定幅にする
-    if (ch === ' ') {
-      span.className = 'space-slot';
-      span.textContent = '\u00A0';
-      ghostLayout.appendChild(span);
-      continue;
-    }
-    span.textContent = ch;
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
     ghostLayout.appendChild(span);
-    slots.push({ char: ch, el: span });
+
+    if (ch !== ' ') {
+      slots.push({ char: ch, el: span });
+    }
   }
+
   return slots;
 }
