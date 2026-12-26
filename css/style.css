@@ -31,14 +31,85 @@ body {
   top: 0;
   font-size: 0.95rem;
   opacity: 0.45;
+  color: #cbd5e1;
   transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg));
-  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.35s ease;
+  transition:
+    transform 0.72s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.35s ease,
+    color 0.35s ease,
+    text-shadow 0.45s ease;
   will-change: transform;
 }
 
+.pool-char:not(.is-aligned) {
+  animation: pool-drift var(--drift-dur, 4.5s) ease-in-out var(--drift-delay, 0s) infinite alternate;
+}
+
+@keyframes pool-drift {
+  0% {
+    translate: 0px 0px;
+  }
+  100% {
+    translate: var(--drift-x, 6px) var(--drift-y, -8px);
+  }
+}
+
+/* 整列中・着地後の強化エフェクト */
 .pool-char.is-aligned {
   opacity: 1;
-  text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+  animation: none;
+  translate: 0px 0px;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+}
+
+.pool-char.is-landed {
+  animation: char-settle 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes char-settle {
+  0% {
+    color: var(--accent-2);
+    text-shadow: 0 0 22px rgba(168, 85, 247, 0.95), 2px 0 0 rgba(56, 189, 248, 0.7);
+  }
+  55% {
+    color: #e0f2fe;
+    text-shadow: 0 0 16px rgba(56, 189, 248, 0.85), -1px 0 0 rgba(168, 85, 247, 0.5);
+  }
+  100% {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  }
+}
+
+/* ボックス側の走査線（整列トリガー時に1回だけ走る） */
+.target-box.is-scanning::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.14) 50%,
+    transparent 100%
+  );
+  animation: box-scanline 0.65s ease-out forwards;
+}
+
+@keyframes box-scanline {
+  0%   { transform: translateY(-100%); opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pool-char,
+  .pool-char:not(.is-aligned),
+  .pool-char.is-landed,
+  .target-box.is-scanning::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* 1画面に収めるコンパクトな縦組みレイアウト */
